@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01 22:25:19.082325 by Eclipse SUMO osmWebWizard.py v1_28_0+0000-daf91b55789
+<configuration>
+    <net-file value="C:\Users\AZIZ\smart-traffic-platform\backend\2026-12-01-22-22-15\osm.net.xml.gz"/>
+    <output-trip-file value="C:\Users\AZIZ\smart-traffic-platform\backend\2026-12-01-22-22-15\osm.truck.trips.xml"/>
+    <route-file value="C:\Users\AZIZ\smart-traffic-platform\backend\2026-12-01-22-22-15\osm.truck.rou.xml"/>
+    <prefix value="truck"/>
+    <trip-attributes value="departLane=&quot;best&quot;"/>
+    <fringe-start-attributes value="departSpeed=&quot;max&quot;"/>
+    <vehicle-class value="truck"/>
+    <fringe-factor value="5"/>
+    <edge-permission value="truck"/>
+    <via-edge-types value="highway.motorway,highway.motorway_link,highway.trunk_link,highway.primary_link,highway.secondary_link,highway.tertiary_link"/>
+    <seed value="44"/>
+    <min-distance value="600.0"/>
+    <min-distance.fringe value="10.0"/>
+    <remove-loops value="True"/>
+    <insertion-density value="8.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="truck_truck" vClass="truck"/>
+    <trip id="truck0" depart="0.00" from="32843613#0" to="-33803080#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck1" depart="18.02" from="10641477#0" to="-145242692#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck2" depart="36.03" from="-103399722#1" to="48720376#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck3" depart="54.05" from="1224306095#1" to="704517972" departLane="best" type="truck_truck"/>
+    <trip id="truck4" depart="72.07" from="26278089#1" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck5" depart="90.08" from="10641477#0" to="33803083#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck6" depart="108.10" from="-32843630#0" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck7" depart="126.12" from="10641477#0" to="100081114#3" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck8" depart="144.13" from="33803083#1" to="1431945574#2" departLane="best" type="truck_truck"/>
+    <trip id="truck9" depart="162.15" from="93808387#0" to="-1097965047" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck10" depart="180.17" from="-103399722#1" to="-27570151#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck11" depart="198.18" from="145242692#0" to="93808400#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck12" depart="216.20" from="10641477#0" to="103399722#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck13" depart="234.22" from="94161201#6" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck14" depart="252.23" from="32843630#0" to="32956399#1" departLane="best" type="truck_truck"/>
+    <trip id="truck15" depart="270.25" from="177586558#1" to="-100081065#1" departLane="best" type="truck_truck"/>
+    <trip id="truck16" depart="288.27" from="94346326#1" to="-184964428#0" departLane="best" type="truck_truck"/>
+    <trip id="truck17" depart="306.28" from="10641477#2" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck18" depart="324.30" from="-103399722#1" to="503753403#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck19" depart="342.32" from="26278089#4" to="704517972" departLane="best" type="truck_truck"/>
+    <trip id="truck20" depart="360.33" from="177586558#0" to="93808400#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck21" depart="378.35" from="29994583#5" to="32956399#1" departLane="best" type="truck_truck"/>
+    <trip id="truck22" depart="396.37" from="-184964430" to="184964426" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck23" depart="414.39" from="1096914201#0" to="29994583#7" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck24" depart="432.40" from="177586558#0" to="32843633#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck25" depart="450.42" from="1431945572#1" to="48720376#1" departLane="best" type="truck_truck"/>
+    <trip id="truck26" depart="468.44" from="93808420#0" to="10641416#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck27" depart="486.45" from="10641477#0" to="-103399722#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck28" depart="504.47" from="94346326#0" to="184964426" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck29" depart="522.49" from="93808420#0" to="577010716#3" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck30" depart="540.50" from="1096914201#0" to="48720376#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck31" depart="558.52" from="-184964430" to="32956399#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck32" depart="576.54" from="33803078#0" to="32956399#1" departLane="best" type="truck_truck"/>
+    <trip id="truck33" depart="594.55" from="1431945571#1" to="48720376#1" departLane="best" type="truck_truck"/>
+    <trip id="truck34" depart="612.57" from="93808387#0" to="704517972" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck35" depart="630.59" from="93808387#0" to="26278089#4" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck36" depart="648.60" from="577010716#0" to="48720376#1" departLane="best" type="truck_truck"/>
+    <trip id="truck37" depart="666.62" from="93808360#2" to="32956399#1" departLane="best" type="truck_truck"/>
+    <trip id="truck38" depart="684.64" from="1096914201#0" to="103399318#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck39" depart="702.65" from="93808387#0" to="48720376#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck40" depart="720.67" from="122929343#3" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck41" depart="738.69" from="396786203#4" to="32956399#1" departLane="best" type="truck_truck"/>
+    <trip id="truck42" depart="756.70" from="32843613#0" to="93792980" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck43" depart="774.72" from="94167099" to="184964426" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck44" depart="792.74" from="94164445" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck45" depart="810.75" from="93808420#0" to="-94346326#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck46" depart="828.77" from="1431945572#0" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck47" depart="846.79" from="-33803083#2" to="557691281#2" departLane="best" type="truck_truck"/>
+    <trip id="truck48" depart="864.80" from="10641416#4" to="103399722#1" departLane="best" type="truck_truck"/>
+    <trip id="truck49" depart="882.82" from="26278089#2" to="93808360#2" departLane="best" type="truck_truck"/>
+    <trip id="truck50" depart="900.84" from="93808420#0" to="-122934078#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck51" depart="918.85" from="11625417#0" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck52" depart="936.87" from="93808360#2" to="29994583#7" departLane="best" type="truck_truck"/>
+    <trip id="truck53" depart="954.89" from="177586558#0" to="184964428#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck54" depart="972.90" from="396786203#2" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck55" depart="990.92" from="122929338#1" to="93792980" departLane="best" type="truck_truck"/>
+    <trip id="truck56" depart="1008.94" from="93808420#0" to="-94346326#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck57" depart="1026.95" from="32843613#0" to="10641416#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck58" depart="1044.97" from="32843613#0" to="1097965047" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck59" depart="1062.99" from="33803078#1" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck60" depart="1081.00" from="32843613#0" to="48720376#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck61" depart="1099.02" from="1431945572#0" to="-94167099" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck62" depart="1117.04" from="10641477#0" to="1431945575" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck63" depart="1135.05" from="-32843616#0" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck64" depart="1153.07" from="-103399722#1" to="26278089#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck65" depart="1171.09" from="26278089#2" to="103399722#1" departLane="best" type="truck_truck"/>
+    <trip id="truck66" depart="1189.10" from="396786203#5" to="48720376#1" departLane="best" type="truck_truck"/>
+    <trip id="truck67" depart="1207.12" from="32843613#0" to="1431945574#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck68" depart="1225.14" from="103399318#0" to="93792980" departLane="best" type="truck_truck"/>
+    <trip id="truck69" depart="1243.16" from="93808420#0" to="93808400#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck70" depart="1261.17" from="26278089#1" to="48720376#1" departLane="best" type="truck_truck"/>
+    <trip id="truck71" depart="1279.19" from="32843613#0" to="11625417#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck72" depart="1297.21" from="93808420#0" to="94346349#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck73" depart="1315.22" from="10641477#0" to="103399722#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck74" depart="1333.24" from="-94346484#1" to="557691281#2" departLane="best" type="truck_truck"/>
+    <trip id="truck75" depart="1351.26" from="1096914201#0" to="48720376#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck76" depart="1369.27" from="93808420#0" to="11625417#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck77" depart="1387.29" from="93808387#0" to="704517972" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck78" depart="1405.31" from="177586560#0" to="29994583#7" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck79" depart="1423.32" from="103399722#0" to="704517972" departLane="best" type="truck_truck"/>
+    <trip id="truck80" depart="1441.34" from="184964428#0" to="93808400#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck81" depart="1459.36" from="93808420#0" to="122929343#3" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck82" depart="1477.37" from="10641477#2" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck83" depart="1495.39" from="93808420#0" to="94161201#8" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck84" depart="1513.41" from="29994583#6" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck85" depart="1531.42" from="396786203#2" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck86" depart="1549.44" from="10641477#0" to="94161201#4" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck87" depart="1567.46" from="32843613#0" to="-94346349#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck88" depart="1585.47" from="32843630#0" to="48720376#1" departLane="best" type="truck_truck"/>
+    <trip id="truck89" depart="1603.49" from="94346397#0" to="103399318#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck90" depart="1621.51" from="33803078#1" to="-100081065#0" departLane="best" type="truck_truck"/>
+    <trip id="truck91" depart="1639.52" from="93808387#0" to="-94346349#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck92" depart="1657.54" from="-27570151#2" to="93808400#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck93" depart="1675.56" from="26278089#4" to="704517972" departLane="best" type="truck_truck"/>
+    <trip id="truck94" depart="1693.57" from="93808420#0" to="93792980" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck95" depart="1711.59" from="33803085" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck96" depart="1729.61" from="93808420#0" to="-145242692#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck97" depart="1747.62" from="10641477#0" to="184964428#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck98" depart="1765.64" from="177586558#0" to="557691281#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck99" depart="1783.66" from="10641477#2" to="33803083#2" departLane="best" type="truck_truck"/>
+    <trip id="truck100" depart="1801.67" from="93808387#6" to="32956399#1" departLane="best" type="truck_truck"/>
+    <trip id="truck101" depart="1819.69" from="396786203#1" to="32956399#1" departLane="best" type="truck_truck"/>
+    <trip id="truck102" depart="1837.71" from="93808420#0" to="184964428#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck103" depart="1855.72" from="-184964428#1" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck104" depart="1873.74" from="93808387#0" to="184964426" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck105" depart="1891.76" from="177586560#0" to="184964426" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck106" depart="1909.77" from="-27570151#2" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck107" depart="1927.79" from="26278089#8" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck108" depart="1945.81" from="-184964428#1" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck109" depart="1963.82" from="100081114#2" to="93792980" departLane="best" type="truck_truck"/>
+    <trip id="truck110" depart="1981.84" from="145242694#1" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck111" depart="1999.86" from="94346349#1" to="103399318#1" departLane="best" type="truck_truck"/>
+    <trip id="truck112" depart="2017.88" from="-94346349#1" to="26278089#8" departLane="best" type="truck_truck"/>
+    <trip id="truck113" depart="2035.89" from="1431945572#0" to="184964426" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck114" depart="2053.91" from="122929341#1" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck115" depart="2071.93" from="93808387#0" to="122929343#3" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck116" depart="2089.94" from="32843613#0" to="184964426" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck117" depart="2107.96" from="-103399722#1" to="-100081065#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck118" depart="2125.98" from="145242694#3" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck119" depart="2143.99" from="145242694#5" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck120" depart="2162.01" from="26278089#3" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck121" depart="2180.03" from="32843613#0" to="94346349#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck122" depart="2198.04" from="-33803083#3" to="48720376#1" departLane="best" type="truck_truck"/>
+    <trip id="truck123" depart="2216.06" from="27570151#0" to="93792980" departLane="best" type="truck_truck"/>
+    <trip id="truck124" depart="2234.08" from="1096914201#0" to="48720376#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck125" depart="2252.09" from="10641477#0" to="32843613#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck126" depart="2270.11" from="-184964428#1" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck127" depart="2288.13" from="93808387#0" to="704517972" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck128" depart="2306.14" from="-184964428#1" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck129" depart="2324.16" from="100081065#1" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck130" depart="2342.18" from="94167099" to="1431945574#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck131" depart="2360.19" from="100081114#2" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck132" depart="2378.21" from="-33803080#1" to="32956399#1" departLane="best" type="truck_truck"/>
+    <trip id="truck133" depart="2396.23" from="10641477#0" to="122934078#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck134" depart="2414.24" from="94346397#0" to="48720376#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck135" depart="2432.26" from="177586560#1" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck136" depart="2450.28" from="122929338#1" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck137" depart="2468.29" from="32843613#1" to="557691281#2" departLane="best" type="truck_truck"/>
+    <trip id="truck138" depart="2486.31" from="-184964428#1" to="184964426" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck139" depart="2504.33" from="10641477#0" to="145242694#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck140" depart="2522.34" from="93808420#0" to="103399722#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck141" depart="2540.36" from="100081153" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck142" depart="2558.38" from="-145242697" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck143" depart="2576.39" from="26278089#4" to="29994583#7" departLane="best" type="truck_truck"/>
+    <trip id="truck144" depart="2594.41" from="26278089#0" to="-94167099" departLane="best" type="truck_truck"/>
+    <trip id="truck145" depart="2612.43" from="177586558#1" to="577010716#1" departLane="best" type="truck_truck"/>
+    <trip id="truck146" depart="2630.44" from="32843613#0" to="545332027#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck147" depart="2648.46" from="94346326#0" to="26278089#4" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck148" depart="2666.48" from="93808420#0" to="33803078#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck149" depart="2684.49" from="93808361#0" to="184964428#1" departLane="best" type="truck_truck"/>
+    <trip id="truck150" depart="2702.51" from="396786203#1" to="94346349#1" departLane="best" type="truck_truck"/>
+    <trip id="truck151" depart="2720.53" from="93808360#0" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck152" depart="2738.54" from="93808420#0" to="33803079" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck153" depart="2756.56" from="93808420#0" to="32956399#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck154" depart="2774.58" from="10641477#0" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck155" depart="2792.59" from="-94346326#1" to="32843633#0" departLane="best" type="truck_truck"/>
+    <trip id="truck156" depart="2810.61" from="100081065#0" to="93792980" departLane="best" type="truck_truck"/>
+    <trip id="truck157" depart="2828.63" from="10641477#0" to="93808387#5" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck158" depart="2846.65" from="145242692#0" to="184964426" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck159" depart="2864.66" from="145242692#0" to="48720376#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck160" depart="2882.68" from="10641477#0" to="697998200#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck161" depart="2900.70" from="-103399722#0" to="503753403#1" departLane="best" type="truck_truck"/>
+    <trip id="truck162" depart="2918.71" from="93808387#0" to="-94346326#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck163" depart="2936.73" from="32843613#0" to="1096914200#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck164" depart="2954.75" from="577010716#1" to="93792980" departLane="best" type="truck_truck"/>
+    <trip id="truck165" depart="2972.76" from="93808360#2" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck166" depart="2990.78" from="-27570151#2" to="103399722#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck167" depart="3008.80" from="94167099" to="1431945574#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck168" depart="3026.81" from="145242694#6" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck169" depart="3044.83" from="94346349#1" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck170" depart="3062.85" from="32843613#0" to="29994583#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck171" depart="3080.86" from="1431945571#0" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck172" depart="3098.88" from="94167099" to="93808400#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck173" depart="3116.90" from="-103399722#1" to="557691281#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck174" depart="3134.91" from="93808420#0" to="1431945574#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck175" depart="3152.93" from="33099113#1" to="93808400#2" departLane="best" type="truck_truck"/>
+    <trip id="truck176" depart="3170.95" from="93808420#0" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck177" depart="3188.96" from="177586560#0" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck178" depart="3206.98" from="184964428#0" to="32956399#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck179" depart="3225.00" from="1224306095#0" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck180" depart="3243.01" from="1096914203" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck181" depart="3261.03" from="184964428#0" to="93808360#9" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck182" depart="3279.05" from="93808420#0" to="503753403#1" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck183" depart="3297.06" from="93808420#0" to="184964430" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck184" depart="3315.08" from="10641477#0" to="26278089#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck185" depart="3333.10" from="94346349#1" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck186" depart="3351.11" from="-145242685" to="32956399#1" departLane="best" type="truck_truck"/>
+    <trip id="truck187" depart="3369.13" from="32843613#0" to="1096914199#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck188" depart="3387.15" from="93808360#0" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck189" depart="3405.16" from="1096914197" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck190" depart="3423.18" from="93808420#0" to="-94346349#0" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck191" depart="3441.20" from="-103399722#1" to="577010716#2" departLane="best" type="truck_truck" departSpeed="max"/>
+    <trip id="truck192" depart="3459.21" from="396786203#2" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck193" depart="3477.23" from="26278089#1" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck194" depart="3495.25" from="1097930101" to="184964426" departLane="best" type="truck_truck"/>
+    <trip id="truck195" depart="3513.26" from="577010716#2" to="93808360#8" departLane="best" type="truck_truck"/>
+    <trip id="truck196" depart="3531.28" from="10641477#2" to="100081114#4" departLane="best" type="truck_truck"/>
+    <trip id="truck197" depart="3549.30" from="100081114#0" to="93808360#9" departLane="best" type="truck_truck"/>
+    <trip id="truck198" depart="3567.31" from="26278089#0" to="93808360#5" departLane="best" type="truck_truck"/>
+    <trip id="truck199" depart="3585.33" from="100081114#3" to="93808360#8" departLane="best" type="truck_truck"/>
+</routes>

@@ -2,6 +2,9 @@
 import httpx
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from app.routers.simulation import router as simulation_router
+from app.routers.database import router as database_router
+from app.routers.traffic import router as traffic_router
 
 app = FastAPI(
     title="Smart Traffic Platform API",
@@ -26,6 +29,9 @@ def health_check():
         "message": "Smart Traffic API is running"
     }
 
+app.include_router(simulation_router)
+app.include_router(database_router)
+app.include_router(traffic_router)
 
 # Search for road routes
 @app.get("/api/routes")

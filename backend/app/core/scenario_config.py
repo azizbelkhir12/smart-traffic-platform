@@ -1,0 +1,33 @@
+
+from app.core.simulation_config import SCENARIOS_DIR
+
+BASE_NETWORK = (
+    SCENARIOS_DIR / "tunis" / "osm.net.xml"
+)
+
+SCENARIO_PRESETS = {
+    "night": {
+        "period": 4.0,
+        "description": "Low nighttime traffic"
+    },
+    "light": {
+        "period": 2.0,
+        "description": "Light urban traffic"
+    },
+    "normal": {
+        "period": 1.0,
+        "description": "Normal urban traffic"
+    },
+    "rush_hour": {
+        "period": 0.5,
+        "description": "High traffic demand"
+    },
+    "heavy": {
+        "period": 0.25,
+        "description": "Very high traffic demand"
+    }
+}
+
+SCENARIO_DURATION = 1800
+SCENARIO_SEED = 42
+FRINGE_FACTOR = 5

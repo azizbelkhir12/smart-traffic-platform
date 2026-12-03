@@ -1,11 +1,9 @@
-
+ 
 import json
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-
-import cv2 
-from ultralytics import YOLO
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -19,6 +17,49 @@ VEHICLE_CLASSES = {
 }
 
 
+_detection_dependencies = None
+
+
+def _load_detection_dependencies():
+    """Import cv2/YOLO lazily, falling back to the AI virtual environment."""
+    global _detection_dependencies
+
+    if _detection_dependencies is None:
+        try:
+            import cv2
+            from ultralytics import YOLO
+        except ModuleNotFoundError:
+            venv_site_packages = (
+                BASE_DIR / ".venv" / "Lib" / "site-packages"
+            )
+
+            if not venv_site_packages.is_dir():
+                raise ImportError(
+                    "Detection dependencies are missing. Install "
+                    "'ultralytics' and 'opencv-python' from "
+                    "AI/requirements.txt, or run with "
+                    "AI/.venv/Scripts/python.exe."
+                ) from None
+
+            if str(venv_site_packages) not in sys.path:
+                sys.path.insert(0, str(venv_site_packages))
+
+            try:
+                import cv2
+                from ultralytics import YOLO
+            except ModuleNotFoundError as exc:
+                raise ImportError(
+                    "Detection dependencies could not be loaded. "
+                    "Install AI/requirements.txt in the active "
+                    "environment or run with "
+                    "AI/.venv/Scripts/python.exe."
+                ) from exc
+
+        _detection_dependencies = (cv2, YOLO)
+
+    return _detection_dependencies
+
+
 def process_video(
     video_path: Path,
     output_dir: Path,
@@ -29,6 +70,8 @@ def process_video(
 
     if not video_path.is_file():
         raise FileNotFoundError(f"Video not found: {video_path}")
+
+    cv2, YOLO = _load_detection_dependencies()
 
     output_dir.mkdir(parents=True, exist_ok=True)
 

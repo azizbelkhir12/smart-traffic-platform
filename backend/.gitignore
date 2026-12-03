@@ -5,3 +5,23 @@ __pycache__/
 .env.*
 !.env.example
 .pytest_cache/
+.env
+
+# Raw OpenStreetMap datasets
+/simulation/maps/
+*.osm.pbf
+
+# Generated SUMO networks
+/simulation/scenarios/**/osm.net.xml
+/simulation/scenarios/**/osm.net.xml.gz
+
+# Videos
+*.mp4
+*.avi
+*.mov
+
+# AI model weights
+*.pt
+
+# Logs
+*.log
