@@ -31,3 +31,9 @@ SCENARIO_PRESETS = {
 SCENARIO_DURATION = 1800
 SCENARIO_SEED = 42
 FRINGE_FACTOR = 5
+
+DATASET_SEEDS = {
+    "train": 42,
+    "val": 123,
+    "test": 456,
+}

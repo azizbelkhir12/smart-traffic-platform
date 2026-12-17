@@ -25,3 +25,15 @@ __pycache__/
 
 # Logs
 *.log
+
+# Generated synthetic data
+/simulation/trajectories/
+/simulation/recordings/
+/simulation/ground_truth/
+/simulation/datasets/
+
+# Generated intersection candidates
+/simulation/cameras/intersections.json
+
+/simulation/backups/
+

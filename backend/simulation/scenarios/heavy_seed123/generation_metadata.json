@@ -1,0 +1,10 @@
+{
+    "scenario": "heavy",
+    "variant": "heavy_seed123",
+    "route_seed": 123,
+    "route_sha256": "aaded7281fba8ccf4e0dbe865fcc53aa99d7f07b3217e2f8ede67e688cb29789",
+    "duration": 1800,
+    "departure_period": 0.25,
+    "generated_vehicles": 7200,
+    "data_origin": "simulated"
+}

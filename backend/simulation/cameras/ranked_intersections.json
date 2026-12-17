@@ -1,0 +1,641 @@
+[
+    {
+        "junction_id": "cluster_393398701_393398723_6623817800_6623817801",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 6240.26,
+            "y": 8563.06,
+            "latitude": 36.85055930925702,
+            "longitude": 10.154856634509846
+        },
+        "incoming_edges": [
+            "1096894000#1",
+            "495858792#1",
+            "705197054#1",
+            "721855907"
+        ],
+        "outgoing_edges": [
+            "1096894000#3",
+            "495858792#4",
+            "705197053#0",
+            "721855908#0"
+        ],
+        "incoming_lanes": 6,
+        "outgoing_lanes": 6,
+        "traffic_statistics": {
+            "unique_vehicles": 105,
+            "average_vehicles": 1.17,
+            "max_vehicles": 5,
+            "nonempty_samples": 217,
+            "activity_percentage": 64.58
+        }
+    },
+    {
+        "junction_id": "cluster_1140780710_1201744930",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 6856.65,
+            "y": 2988.38,
+            "latitude": 36.800248254615596,
+            "longitude": 10.161009878071159
+        },
+        "incoming_edges": [
+            "-298570309",
+            "104146075",
+            "98604778#4",
+            "98604782#2"
+        ],
+        "outgoing_edges": [
+            "-98604778#4",
+            "298570309",
+            "787242065",
+            "787242067"
+        ],
+        "incoming_lanes": 6,
+        "outgoing_lanes": 6,
+        "traffic_statistics": {
+            "unique_vehicles": 98,
+            "average_vehicles": 6.92,
+            "max_vehicles": 13,
+            "nonempty_samples": 329,
+            "activity_percentage": 97.92
+        }
+    },
+    {
+        "junction_id": "cluster_1324048281_6627453115",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 4173.16,
+            "y": 7943.23,
+            "latitude": 36.845195823482555,
+            "longitude": 10.131592095408035
+        },
+        "incoming_edges": [
+            "-117551047#0",
+            "32725256#10",
+            "32924901#4",
+            "705419167#0"
+        ],
+        "outgoing_edges": [
+            "-705419167#0",
+            "117551047#0",
+            "32725256#11",
+            "32924901#5"
+        ],
+        "incoming_lanes": 6,
+        "outgoing_lanes": 6,
+        "traffic_statistics": {
+            "unique_vehicles": 77,
+            "average_vehicles": 1.21,
+            "max_vehicles": 5,
+            "nonempty_samples": 222,
+            "activity_percentage": 66.07
+        }
+    },
+    {
+        "junction_id": "cluster_1184534648_12592545000",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 8619.01,
+            "y": 7030.96,
+            "latitude": 36.83648869105636,
+            "longitude": 10.181321164428411
+        },
+        "incoming_edges": [
+            "-102573593#2",
+            "-102618048#0",
+            "-109574167#3",
+            "102573593#0",
+            "109574167#1"
+        ],
+        "outgoing_edges": [
+            "-102573593#0",
+            "-109574167#2",
+            "102573593#2",
+            "102618048#0",
+            "109574167#3"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 56,
+            "average_vehicles": 0.24,
+            "max_vehicles": 4,
+            "nonempty_samples": 63,
+            "activity_percentage": 18.75
+        }
+    },
+    {
+        "junction_id": "cluster_366201957_394868018_394868019_394868024",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 6704.1,
+            "y": 8172.96,
+            "latitude": 36.846992757747756,
+            "longitude": 10.16000536580607
+        },
+        "incoming_edges": [
+            "103147160#16",
+            "1096894000#5",
+            "1097944512#1",
+            "51931601#5"
+        ],
+        "outgoing_edges": [
+            "-103147160#17",
+            "-51931601#5",
+            "1096890215#2",
+            "1097944512#2"
+        ],
+        "incoming_lanes": 6,
+        "outgoing_lanes": 6,
+        "traffic_statistics": {
+            "unique_vehicles": 39,
+            "average_vehicles": 0.59,
+            "max_vehicles": 3,
+            "nonempty_samples": 153,
+            "activity_percentage": 45.54
+        }
+    },
+    {
+        "junction_id": "cluster_1183576536_14081122984_14081122985_14382664578_#1more",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 8986.72,
+            "y": 3954.76,
+            "latitude": 36.80872257848995,
+            "longitude": 10.185016532431248
+        },
+        "incoming_edges": [
+            "1580052651#1",
+            "247165438#12",
+            "94346392#3"
+        ],
+        "outgoing_edges": [
+            "93808382",
+            "94346392#5",
+            "987899464#0"
+        ],
+        "incoming_lanes": 10,
+        "outgoing_lanes": 8,
+        "traffic_statistics": {
+            "unique_vehicles": 6,
+            "average_vehicles": 0.12,
+            "max_vehicles": 1,
+            "nonempty_samples": 40,
+            "activity_percentage": 11.9
+        }
+    },
+    {
+        "junction_id": "cluster_1174201901_1174201938_6600143241",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 4186.63,
+            "y": 6400.05,
+            "latitude": 36.83128583875753,
+            "longitude": 10.131538214619637
+        },
+        "incoming_edges": [
+            "-101696907",
+            "-702826044",
+            "-702876221",
+            "101696906#4",
+            "702800056#1"
+        ],
+        "outgoing_edges": [
+            "-101696906#4",
+            "-702800056#1",
+            "101696907",
+            "702826044",
+            "702876221"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 6,
+            "average_vehicles": 0.04,
+            "max_vehicles": 2,
+            "nonempty_samples": 11,
+            "activity_percentage": 3.27
+        }
+    },
+    {
+        "junction_id": "cluster_1168231769_1168231826",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 4235.18,
+            "y": 6360.84,
+            "latitude": 36.83092725976619,
+            "longitude": 10.132077352109413
+        },
+        "incoming_edges": [
+            "-101185079#0",
+            "-101185084#0",
+            "-34858429#4",
+            "34858429#2",
+            "702876221"
+        ],
+        "outgoing_edges": [
+            "-34858429#2",
+            "-702876221",
+            "101185079#0",
+            "101185084#0",
+            "34858429#4"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 6,
+            "average_vehicles": 0.03,
+            "max_vehicles": 2,
+            "nonempty_samples": 8,
+            "activity_percentage": 2.38
+        }
+    },
+    {
+        "junction_id": "1197532928",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 3875.85,
+            "y": 4568.44,
+            "latitude": 36.81481074854424,
+            "longitude": 10.127811421414517
+        },
+        "incoming_edges": [
+            "-131856484#7",
+            "103825355#7",
+            "131856484#6"
+        ],
+        "outgoing_edges": [
+            "-103825355#7",
+            "-131856484#6",
+            "131856484#7",
+            "704615008"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 6,
+        "traffic_statistics": {
+            "unique_vehicles": 6,
+            "average_vehicles": 0.02,
+            "max_vehicles": 1,
+            "nonempty_samples": 8,
+            "activity_percentage": 2.38
+        }
+    },
+    {
+        "junction_id": "cluster_1607602769_566590365_566590366",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 7378.55,
+            "y": 9644.82,
+            "latitude": 36.8601842488241,
+            "longitude": 10.167770592075646
+        },
+        "incoming_edges": [
+            "-147553521",
+            "-705222185#5",
+            "44633877#13",
+            "705222185#1",
+            "87537895#7"
+        ],
+        "outgoing_edges": [
+            "-705222185#1",
+            "147553521",
+            "44633877#15",
+            "705222185#4",
+            "87537895#8"
+        ],
+        "incoming_lanes": 6,
+        "outgoing_lanes": 6,
+        "traffic_statistics": {
+            "unique_vehicles": 5,
+            "average_vehicles": 0.12,
+            "max_vehicles": 2,
+            "nonempty_samples": 36,
+            "activity_percentage": 10.71
+        }
+    },
+    {
+        "junction_id": "cluster_1159346588_408505723",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 5090.66,
+            "y": 5804.78,
+            "latitude": 36.82582382553306,
+            "longitude": 10.141594503729289
+        },
+        "incoming_edges": [
+            "-100299984#2",
+            "-34858045#3",
+            "100299984#1",
+            "34858045#1",
+            "34858070#3"
+        ],
+        "outgoing_edges": [
+            "-100299984#1",
+            "-34858045#1",
+            "-34858070#3",
+            "100299984#2",
+            "34858045#3"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 5,
+            "average_vehicles": 0.09,
+            "max_vehicles": 1,
+            "nonempty_samples": 30,
+            "activity_percentage": 8.93
+        }
+    },
+    {
+        "junction_id": "cluster_1159346561_1159346624",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 4822.9,
+            "y": 5601.56,
+            "latitude": 36.82402100840436,
+            "longitude": 10.138565445354661
+        },
+        "incoming_edges": [
+            "-103925699#0",
+            "100299946",
+            "100299981#0",
+            "100299996#2",
+            "103925740#2"
+        ],
+        "outgoing_edges": [
+            "-100299946",
+            "-100299981#0",
+            "-100299996#2",
+            "-103925740#2",
+            "103925699#0"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 4,
+            "average_vehicles": 0.07,
+            "max_vehicles": 1,
+            "nonempty_samples": 24,
+            "activity_percentage": 7.14
+        }
+    },
+    {
+        "junction_id": "cluster_1831369216_341771545_341771546",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 8652.6,
+            "y": 9013.86,
+            "latitude": 36.85435631369924,
+            "longitude": 10.181972875908619
+        },
+        "incoming_edges": [
+            "-172206660#0",
+            "-172346643#7",
+            "102779312#5",
+            "172346615#2",
+            "172346643#4"
+        ],
+        "outgoing_edges": [
+            "-102779312#5",
+            "-172346615#2",
+            "-172346643#4",
+            "172206660#0",
+            "172346643#7"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 4,
+            "average_vehicles": 0.01,
+            "max_vehicles": 1,
+            "nonempty_samples": 5,
+            "activity_percentage": 1.49
+        }
+    },
+    {
+        "junction_id": "cluster_1183576626_14081122946_14081122947_14081122979_#2more",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 9021.87,
+            "y": 3721.51,
+            "latitude": 36.80661641883393,
+            "longitude": 10.185378102256848
+        },
+        "incoming_edges": [
+            "102487998#5",
+            "94346392#0",
+            "987899464#0"
+        ],
+        "outgoing_edges": [
+            "102487998#7",
+            "94346392#3",
+            "987899464#3"
+        ],
+        "incoming_lanes": 10,
+        "outgoing_lanes": 10,
+        "traffic_statistics": {
+            "unique_vehicles": 3,
+            "average_vehicles": 0.01,
+            "max_vehicles": 1,
+            "nonempty_samples": 3,
+            "activity_percentage": 0.89
+        }
+    },
+    {
+        "junction_id": "396234487",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 7633.15,
+            "y": 6534.77,
+            "latitude": 36.83212596631993,
+            "longitude": 10.17019893135191
+        },
+        "incoming_edges": [
+            "-104536618#6",
+            "-104536644#1",
+            "-32808219#1",
+            "104536618#5",
+            "104536644#0",
+            "32808219#0"
+        ],
+        "outgoing_edges": [
+            "-104536618#5",
+            "-104536644#0",
+            "-32808219#0",
+            "104536618#6",
+            "104536644#1",
+            "32808219#1"
+        ],
+        "incoming_lanes": 6,
+        "outgoing_lanes": 6,
+        "traffic_statistics": {
+            "unique_vehicles": 2,
+            "average_vehicles": 0.01,
+            "max_vehicles": 1,
+            "nonempty_samples": 5,
+            "activity_percentage": 1.49
+        }
+    },
+    {
+        "junction_id": "1104380828",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 8086.01,
+            "y": 1354.99,
+            "latitude": 36.78539145327029,
+            "longitude": 10.17456298888988
+        },
+        "incoming_edges": [
+            "-109817806#0",
+            "-95199310#0",
+            "103399385",
+            "103399490#1",
+            "103399502#1"
+        ],
+        "outgoing_edges": [
+            "-103399385",
+            "-103399490#1",
+            "-103399502#1",
+            "109817806#0",
+            "95199310#0"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 1,
+            "average_vehicles": 0.04,
+            "max_vehicles": 1,
+            "nonempty_samples": 12,
+            "activity_percentage": 3.57
+        }
+    },
+    {
+        "junction_id": "cluster_660001509_6624035638",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 3287.73,
+            "y": 9066.23,
+            "latitude": 36.85541144828501,
+            "longitude": 10.121810678283246
+        },
+        "incoming_edges": [
+            "-99269502",
+            "1005500565",
+            "705155973",
+            "705202885#2",
+            "956441901#1"
+        ],
+        "outgoing_edges": [
+            "-1005500565",
+            "-705202885#2",
+            "-956441901#1",
+            "956441901#2",
+            "99269502"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 1,
+            "average_vehicles": 0.03,
+            "max_vehicles": 1,
+            "nonempty_samples": 9,
+            "activity_percentage": 2.68
+        }
+    },
+    {
+        "junction_id": "cluster_1166608233_1166608426",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 4743.41,
+            "y": 5868.4,
+            "latitude": 36.82643454502421,
+            "longitude": 10.137709894288676
+        },
+        "incoming_edges": [
+            "-101000341#4",
+            "101000341#2",
+            "101870455",
+            "101870515#1",
+            "108116004"
+        ],
+        "outgoing_edges": [
+            "-101000341#2",
+            "-101870455",
+            "-101870515#1",
+            "-108116004",
+            "101000341#4"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 1,
+            "average_vehicles": 0.0,
+            "max_vehicles": 1,
+            "nonempty_samples": 1,
+            "activity_percentage": 0.3
+        }
+    },
+    {
+        "junction_id": "cluster_311394650_368243040",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 5647.55,
+            "y": 4063.99,
+            "latitude": 36.8100741578028,
+            "longitude": 10.147603622120101
+        },
+        "incoming_edges": [
+            "-100010550#1",
+            "-180205803#3",
+            "-32726004",
+            "100009654#3",
+            "180205803#2"
+        ],
+        "outgoing_edges": [
+            "-100009654#3",
+            "-180205803#2",
+            "100010550#1",
+            "180205803#3",
+            "32726004"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 0,
+            "average_vehicles": 0.0,
+            "max_vehicles": 0,
+            "nonempty_samples": 0,
+            "activity_percentage": 0.0
+        }
+    },
+    {
+        "junction_id": "1193991346",
+        "junction_type": "traffic_light",
+        "position": {
+            "x": 8123.96,
+            "y": 980.08,
+            "latitude": 36.78200824254553,
+            "longitude": 10.1749366345335
+        },
+        "incoming_edges": [
+            "-26206020#9",
+            "103399572#2",
+            "26206020#8"
+        ],
+        "outgoing_edges": [
+            "-103399572#2",
+            "-26206020#8",
+            "26206020#9"
+        ],
+        "incoming_lanes": 5,
+        "outgoing_lanes": 5,
+        "traffic_statistics": {
+            "unique_vehicles": 0,
+            "average_vehicles": 0.0,
+            "max_vehicles": 0,
+            "nonempty_samples": 0,
+            "activity_percentage": 0.0
+        }
+    }
+]

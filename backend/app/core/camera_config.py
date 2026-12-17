@@ -1,0 +1,33 @@
+from pathlib import Path
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+SIMULATION_DIR = BACKEND_DIR / "simulation"
+
+NETWORK_PATH = (
+    SIMULATION_DIR / "scenarios/tunis/osm.net.xml"
+)
+
+CAMERAS_DIR = SIMULATION_DIR / "cameras"
+TRAJECTORIES_DIR = SIMULATION_DIR / "trajectories"
+RECORDINGS_DIR = SIMULATION_DIR / "recordings"
+GROUND_TRUTH_DIR = SIMULATION_DIR / "ground_truth"
+
+INTERSECTIONS_PATH = CAMERAS_DIR / "intersections.json"
+CAMERAS_PATH = CAMERAS_DIR / "cameras.json"
+
+DEFAULT_WIDTH = 1280
+DEFAULT_HEIGHT = 720
+DEFAULT_FPS = 10
+
+DEFAULT_VIEW_WIDTH_M = 120.0
+DEFAULT_VIEW_HEIGHT_M = 67.5
+
+RECORDING_STEP_LENGTH = 0.1
+DEFAULT_RECORDING_DURATION = 300
+DEFAULT_RECORDING_SCENARIO = "normal"
+RECORDING_SEED = 42
+
+RANKED_INTERSECTIONS_PATH = (
+    CAMERAS_DIR / "ranked_intersections.json"
+)

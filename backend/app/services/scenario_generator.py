@@ -1,9 +1,11 @@
 
 import os
 import sys
+import json
 import shutil
 import subprocess
 import threading
+import hashlib
 import xml.etree.ElementTree as ET
 
 from pathlib import Path
@@ -16,7 +18,7 @@ from app.core.scenario_config import (
     SCENARIO_PRESETS,
     SCENARIO_DURATION,
     SCENARIO_SEED,
-    FRINGE_FACTOR
+    FRINGE_FACTOR,
 )
 
 
@@ -34,20 +36,26 @@ class ScenarioGenerator:
                 "duration": SCENARIO_DURATION,
                 "nominal_trips": int(
                     SCENARIO_DURATION / preset["period"]
-                )
+                ),
             }
             for name, preset in SCENARIO_PRESETS.items()
         ]
 
-    def generate(self, scenario_name: str):
-
+    def generate(
+        self,
+        scenario_name: str,
+        seed: int = SCENARIO_SEED,
+    ):
         if scenario_name not in SCENARIO_PRESETS:
             raise ValueError("Invalid scenario name")
 
-        with self.lock:
-            return self._generate(scenario_name)
+        if type(seed) is not int or not 0 <= seed <= 2147483647:
+            raise ValueError("Invalid random seed")
 
-    def _generate(self, scenario_name):
+        with self.lock:
+            return self._generate(scenario_name, seed)
+
+    def _generate(self, scenario_name, seed):
 
         if not BASE_NETWORK.is_file():
             raise FileNotFoundError(
@@ -74,17 +82,23 @@ class ScenarioGenerator:
             parents=True, exist_ok=True
         )
 
-        scenario_dir = SCENARIOS_DIR / scenario_name
+        variant_name = (
+            scenario_name
+            if seed == SCENARIO_SEED
+            else f"{scenario_name}_seed{seed}"
+        )
+
+        scenario_dir = SCENARIOS_DIR / variant_name
 
         if scenario_dir.exists():
             raise FileExistsError(
-                f"Scenario '{scenario_name}' already exists"
+                f"Scenario '{variant_name}' already exists"
             )
 
         temporary_dir = Path(
             mkdtemp(
                 prefix=".generating-",
-                dir=SCENARIOS_DIR
+                dir=SCENARIOS_DIR,
             )
         )
 
@@ -108,14 +122,14 @@ class ScenarioGenerator:
                 "--vehicle-class", "passenger",
                 "--fringe-factor", str(FRINGE_FACTOR),
                 "--validate",
-                "--seed", str(SCENARIO_SEED)
+                "--seed", str(seed),
             ]
 
             result = subprocess.run(
                 command,
                 capture_output=True,
                 text=True,
-                timeout=600
+                timeout=600,
             )
 
             if result.returncode != 0:
@@ -143,11 +157,40 @@ class ScenarioGenerator:
                 temporary_dir
             )
 
+            # Fingerprint the generated route file.
+            with routes_file.open("rb") as file:
+                route_sha256 = hashlib.file_digest(
+                    file, "sha256"
+                ).hexdigest()
+
+            generation_metadata = {
+                "scenario": scenario_name,
+                "variant": variant_name,
+                "route_seed": seed,
+                "route_sha256": route_sha256,
+                "duration": SCENARIO_DURATION,
+                "departure_period": preset["period"],
+                "generated_vehicles": vehicle_count,
+                "data_origin": "simulated",
+            }
+
+            metadata_file = (
+                temporary_dir / "generation_metadata.json"
+            )
+
+            metadata_file.write_text(
+                json.dumps(generation_metadata, indent=4),
+                encoding="utf-8",
+            )
+
             temporary_dir.rename(scenario_dir)
 
             return {
                 "status": "generated",
-                "scenario": scenario_name,
+                "scenario": variant_name,
+                "base_scenario": scenario_name,
+                "route_seed": seed,
+                "route_sha256": route_sha256,
                 "duration": SCENARIO_DURATION,
                 "departure_period": preset["period"],
                 "nominal_trips": int(
@@ -155,19 +198,19 @@ class ScenarioGenerator:
                 ),
                 "generated_vehicles": vehicle_count,
                 "warnings": result.stderr.strip(),
-                "data_origin": "simulated"
+                "data_origin": "simulated",
             }
 
         except Exception:
             shutil.rmtree(
                 temporary_dir,
-                ignore_errors=True
+                ignore_errors=True,
             )
             raise
 
     def create_configuration(self, scenario_dir):
 
-        configuration = """<?xml version="1.0" encoding="UTF-8"?>
+        configuration = f"""<?xml version="1.0" encoding="UTF-8"?>
 <configuration>
 
     <input>
@@ -177,7 +220,7 @@ class ScenarioGenerator:
 
     <time>
         <begin value="0"/>
-        <end value="1800"/>
+        <end value="{SCENARIO_DURATION}"/>
         <step-length value="1"/>
     </time>
 
@@ -192,7 +235,7 @@ class ScenarioGenerator:
 
         config_file.write_text(
             configuration,
-            encoding="utf-8"
+            encoding="utf-8",
         )
 
 
