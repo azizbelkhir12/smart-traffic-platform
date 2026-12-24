@@ -1,63 +1,97 @@
 import httpx
-from fastapi import HTTPException
-
-from app.schemas.route import RouteOption, RoutesResponse
 
 
-async def fetch_routes(
-    start_lat: float,
-    start_lng: float,
-    end_lat: float,
-    end_lng: float
-) -> RoutesResponse:
+class RoutingUnavailableError(Exception):
+    pass
 
-    coordinates = (
-        f"{start_lng},{start_lat};"
-        f"{end_lng},{end_lat}"
-    )
 
-    url = (
-        "https://router.project-osrm.org"
-        f"/route/v1/driving/{coordinates}"
-    )
+class RouteNotFoundError(Exception):
+    pass
 
-    params = {
-        "alternatives": "true",
-        "overview": "full",
-        "geometries": "geojson"
-    }
 
-    try:
-        async with httpx.AsyncClient(timeout=15.0) as client:
-            response = await client.get(url, params=params)
-            response.raise_for_status()
-            data = response.json()
+class RoutingService:
 
-    except (httpx.HTTPError, ValueError) as exc:
-        raise HTTPException(
-            status_code=502,
-            detail="Routing service unavailable"
-        ) from exc
+    BASE_URL = "https://router.project-osrm.org"
 
-    if data.get("code") != "Ok" or not data.get("routes"):
-        raise HTTPException(
-            status_code=404,
-            detail="No route found"
+    async def get_routes(
+        self,
+        start_lat: float,
+        start_lng: float,
+        end_lat: float,
+        end_lng: float,
+    ):
+
+        coordinates = (
+            f"{start_lng},{start_lat};"
+            f"{end_lng},{end_lat}"
         )
 
-    routes = []
+        url = (
+            f"{self.BASE_URL}"
+            f"/route/v1/driving/{coordinates}"
+        )
 
-    for index, route in enumerate(data["routes"]):
-        routes.append(
-            RouteOption(
-                id=index,
-                distance=round(route["distance"] / 1000, 2),
-                duration=round(route["duration"] / 60, 1),
-                coordinates=[
-                    (point[1], point[0])
-                    for point in route["geometry"]["coordinates"]
-                ]
+        params = {
+            "alternatives": "true",
+            "overview": "full",
+            "geometries": "geojson",
+            "steps": "false",
+        }
+
+        try:
+
+            async with httpx.AsyncClient(
+                timeout=15.0
+            ) as client:
+
+                response = await client.get(
+                    url,
+                    params=params,
+                )
+
+                response.raise_for_status()
+
+                data = response.json()
+
+        except (httpx.HTTPError, ValueError) as exc:
+
+            raise RoutingUnavailableError(
+                "Routing service unavailable"
+            ) from exc
+
+        if (
+            data.get("code") != "Ok"
+            or not data.get("routes")
+        ):
+
+            raise RouteNotFoundError(
+                "No route found between these locations"
             )
-        )
 
-    return RoutesResponse(routes=routes)
+        routes = []
+
+        for index, route in enumerate(data["routes"]):
+
+            routes.append({
+
+                "id": index,
+
+                "distance": round(
+                    route["distance"] / 1000, 2
+                ),
+
+                "duration": round(
+                    route["duration"] / 60, 1
+                ),
+
+                "coordinates": [
+                    [point[1], point[0]]
+                    for point in
+                    route["geometry"]["coordinates"]
+                ],
+            })
+
+        return routes
+
+
+routing_service = RoutingService()

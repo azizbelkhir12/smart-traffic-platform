@@ -1,0 +1,107 @@
+:host {
+  display: block;
+}
+
+.route-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.route-card.recommended {
+  border: 2px solid #16a34a;
+}
+
+.route-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #0f172a;
+}
+
+.route-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.recommended-label {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.congestion-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.metric-label {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.congestion-value {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.congestion-track {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.congestion-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.congestion-level {
+  font-size: 12px;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+.route-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.metric strong {
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.route-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 10px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.coverage-warning {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #b45309;
+}

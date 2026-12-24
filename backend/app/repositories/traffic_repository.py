@@ -239,6 +239,270 @@ class TrafficRepository:
                 inserted_count += result.rowcount
 
         return inserted_count
+    
+    def save_vision_run(
+        self,
+        metadata,
+        observations,
+    ):
+
+        run_id = UUID(
+            str(metadata["vision_run_id"])
+        )
+
+        source_recording_id = UUID(
+            str(metadata["source_run_id"])
+        )
+
+        network_id = metadata["network_sha256"]
+
+        source_name = "SUMO Synthetic Camera"
+
+        edge_ids = {
+            observation["edge_id"]
+            for observation in observations
+        }
+
+        with SessionLocal.begin() as db:
+
+            # 1. Resolve existing road segments
+
+            result = db.execute(
+                select(
+                    RoadSegment.edge_id,
+                    RoadSegment.id,
+                ).where(
+                    RoadSegment.network_id == network_id,
+                    RoadSegment.edge_id.in_(edge_ids),
+                )
+            )
+
+            segment_mapping = dict(result.all())
+
+            missing_edges = (
+                edge_ids - segment_mapping.keys()
+            )
+
+            if missing_edges:
+                raise ValueError(
+                    "Road segments not registered "
+                    "for this network: "
+                    + ", ".join(sorted(missing_edges))
+                )
+
+            # 2. Register the computer vision source
+
+            statement = insert(DataSource).values(
+                name=source_name,
+                source_type="synthetic_video",
+                data_origin="simulated",
+                acquisition_method="computer_vision",
+                description=(
+                    "Computer vision measurements "
+                    "from SUMO synthetic camera videos"
+                ),
+            )
+
+            db.execute(
+                statement.on_conflict_do_nothing(
+                    index_elements=["name"]
+                )
+            )
+
+            source = db.scalar(
+                select(DataSource).where(
+                    DataSource.name == source_name
+                )
+            )
+
+            if (
+                source.data_origin != "simulated"
+                or source.acquisition_method
+                != "computer_vision"
+                or source.source_type != "synthetic_video"
+            ):
+                raise ValueError(
+                    "Incompatible existing data source"
+                )
+
+            # 3. Register the processing run
+
+            statement = insert(ProcessingRun).values(
+                id=run_id,
+                source_id=source.id,
+                scenario=metadata["scenario"],
+                camera_id=metadata["camera_id"],
+                source_recording_id=source_recording_id,
+                status="starting",
+            )
+
+            db.execute(
+                statement.on_conflict_do_nothing(
+                    index_elements=["id"]
+                )
+            )
+
+            run = db.scalar(
+                select(ProcessingRun)
+                .where(ProcessingRun.id == run_id)
+                .with_for_update()
+            )
+
+            if (
+                run.source_id != source.id
+                or run.scenario != metadata["scenario"]
+                or run.camera_id != metadata["camera_id"]
+                or run.source_recording_id
+                != source_recording_id
+            ):
+                raise ValueError(
+                    "Existing processing run mismatch"
+                )
+
+            # 4. Prepare traffic observations
+
+            records = []
+
+            for observation in observations:
+
+                records.append({
+                    "run_id": run_id,
+
+                    "road_segment_id":
+                        segment_mapping[
+                            observation["edge_id"]
+                        ],
+
+                    "simulation_time": None,
+
+                    "video_timestamp_seconds":
+                        observation["video_timestamp_seconds"],
+
+                    "vehicle_count":
+                        observation["vehicle_count"],
+
+                    "average_speed_kmh":
+                        observation["average_speed_kmh"],
+
+                    "speed_measurement_count":
+                        observation["speed_measurement_count"],
+
+                    "occupancy":
+                        observation["occupancy"],
+
+                    "stopped_vehicles":
+                        observation["stopped_vehicles"],
+
+                    "congestion_index":
+                        observation["congestion_index"],
+
+                    "observation_scope":
+                        "camera_visible_segment",
+
+                    "occupancy_method":
+                        "bbox_visible_segment_area",
+
+                    "validation_status": "pending",
+                })
+
+            # 5. Insert observations without duplicates
+
+            inserted_count = 0
+
+            for batch in batches(records):
+
+                statement = insert(
+                    TrafficObservation
+                ).values(batch)
+
+                statement = (
+                    statement.on_conflict_do_nothing(
+                        constraint="uq_video_observation"
+                    )
+                )
+
+                result = db.execute(statement)
+
+                inserted_count += result.rowcount
+
+            # 6. Verify persisted observations
+
+            total_count = db.scalar(
+                select(
+                    func.count(TrafficObservation.id)
+                ).where(
+                    TrafficObservation.run_id == run_id
+                )
+            )
+
+            valid_count = db.scalar(
+                select(
+                    func.count(TrafficObservation.id)
+                ).where(
+                    TrafficObservation.run_id == run_id,
+                    TrafficObservation.congestion_index
+                    .is_not(None),
+                )
+            )
+
+            null_count = total_count - valid_count
+
+            if (
+                total_count != metadata["total_observations"]
+                or valid_count != metadata["valid_observations"]
+                or null_count
+                != metadata["unavailable_observations"]
+            ):
+                raise ValueError(
+                    "Persisted observation counts mismatch"
+                )
+
+            # 7. Mark the import as completed
+
+            run.status = "completed"
+            run.error = None
+
+            if run.finished_at is None:
+                run.finished_at = datetime.now(
+                    timezone.utc
+                )
+
+            return {
+                "vision_run_id": str(run_id),
+
+                "source_recording_id":
+                    str(source_recording_id),
+
+                "source_id": source.id,
+
+                "scenario": metadata["scenario"],
+
+                "camera_id": metadata["camera_id"],
+
+                "data_origin": "simulated",
+
+                "acquisition_method":
+                    "computer_vision",
+
+                "associated_road_segments":
+                    len(segment_mapping),
+
+                "inserted_observations":
+                    inserted_count,
+
+                "existing_observations":
+                    total_count - inserted_count,
+
+                "total_observations": total_count,
+
+                "valid_observations": valid_count,
+
+                "unavailable_observations":
+                    null_count,
+
+                "status": "completed",
+            }
+
 
     def get_statistics(self):
 

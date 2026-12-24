@@ -1,0 +1,65 @@
+# ==============================
+# Python
+# ==============================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ==============================
+# Environment and secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Angular and Node.js
+# ==============================
+node_modules/
+dist/
+.angular/cache/
+coverage/
+
+# ==============================
+# YOLO generated outputs
+# ==============================
+/runs/
+
+# ==============================
+# Generated SUMO scenario variants
+# ==============================
+/backend/simulation/scenarios/*_seed*/
+
+# ==============================
+# Generated routing results
+# ==============================
+/backend/simulation/routing_results/
+
+# ==============================
+# AI weights and datasets
+# ==============================
+*.pt
+*.pth
+*.onnx
+*.osm.pbf
+
+# ==============================
+# Videos
+# ==============================
+*.mp4
+*.avi
+*.mov
+
+# ==============================
+# Database backups and logs
+# ==============================
+*.dump
+*.log
+
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db

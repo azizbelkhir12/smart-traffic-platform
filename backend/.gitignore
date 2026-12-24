@@ -37,3 +37,15 @@ __pycache__/
 
 /simulation/backups/
 
+/simulation/trajectories/
+/simulation/recordings/
+/simulation/ground_truth/
+/simulation/datasets/
+/simulation/dataset_recordings.json
+/simulation/dataset_recordings.tmp
+
+/simulation/vision_results/
+
+/simulation/validation/
+
+*.dump

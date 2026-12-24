@@ -1,17 +1,26 @@
 <section class="route-list">
-  <h3>Available routes</h3>
 
-  <div
-    class="route-item"
-    *ngFor="let route of routes; let i = index">
+  <header class="route-list-header">
 
-    <strong>Route {{ i + 1 }}</strong>
+    <h3>Available routes ({{ routes.length }})</h3>
 
-    <span>
-      {{ route.distance }} km
-      ·
-      {{ route.duration }} min
+    <p>Ranked by traffic congestion</p>
+
+    <span class="data-source">
+      Simulated traffic data
     </span>
 
+  </header>
+
+
+  <div class="route-items">
+
+    <app-route-card
+      *ngFor="let route of routes"
+      [route]="route"
+    >
+    </app-route-card>
+
   </div>
+
 </section>

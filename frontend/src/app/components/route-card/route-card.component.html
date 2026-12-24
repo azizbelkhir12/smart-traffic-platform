@@ -1,1 +1,120 @@
-<p>route-card works!</p>
+<article
+  class="route-card"
+  [class.recommended]="route.recommended"
+>
+
+  <header class="route-header">
+
+    <strong>
+      Route {{ route.rank ?? route.id }}
+    </strong>
+
+    <span
+      class="route-label"
+      [class.recommended-label]="route.recommended"
+    >
+      {{ route.recommended ? 'Recommended' : 'Alternative' }}
+    </span>
+
+  </header>
+
+
+  <div class="congestion-section">
+
+    <span class="metric-label">
+      Congestion index
+    </span>
+
+    <div
+      class="congestion-value"
+      [style.color]="congestionColor"
+    >
+
+      <ng-container
+        *ngIf="congestionPercentage !== null; else unavailable"
+      >
+        {{ congestionPercentage | number:'1.2-2' }}%
+      </ng-container>
+
+    </div>
+
+    <div
+      class="congestion-track"
+      *ngIf="congestionPercentage !== null"
+    >
+
+      <div
+        class="congestion-fill"
+        [style.width.%]="congestionPercentage"
+        [style.background-color]="congestionColor"
+      >
+      </div>
+
+    </div>
+
+    <span class="congestion-level">
+      {{ route.traffic.congestion_level ?? 'Unavailable' }}
+    </span>
+
+  </div>
+
+
+  <div class="route-metrics">
+
+    <div class="metric">
+
+      <span class="metric-label">
+        Distance
+      </span>
+
+      <strong>
+        {{ route.distance | number:'1.2-2' }} km
+      </strong>
+
+    </div>
+
+    <div class="metric">
+
+      <span class="metric-label">
+        Estimated duration
+      </span>
+
+      <strong>
+
+        <ng-container
+          *ngIf="route.duration !== null; else unavailable"
+        >
+          {{ route.duration | number:'1.2-2' }} min
+        </ng-container>
+
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <footer class="route-footer">
+
+    <span>Traffic coverage</span>
+
+    <strong>
+      {{ route.traffic.coverage_percentage | number:'1.0-1' }}%
+    </strong>
+
+  </footer>
+
+
+  <div
+    class="coverage-warning"
+    *ngIf="!route.traffic.eligible_for_recommendation"
+  >
+    Insufficient traffic coverage for recommendation.
+  </div>
+
+
+  <ng-template #unavailable>
+    N/A
+  </ng-template>
+
+</article>

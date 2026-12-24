@@ -1,0 +1,130 @@
+<section class="traffic-panel">
+
+  <div class="panel-header">
+    <h2>Traffic analysis</h2>
+
+    <button
+      type="button"
+      class="refresh-button"
+      [disabled]="loading"
+      (click)="loadRuns()">
+      Refresh
+    </button>
+  </div>
+
+  <div class="form-group">
+
+    <label for="processing-run">
+      Processing run
+    </label>
+
+    <select
+      id="processing-run"
+      [value]="selectedRun?.run_id ?? ''"
+      [disabled]="loading || runs.length === 0"
+      (change)="onRunChange($event)">
+
+      <option value="" disabled>
+        Select a processing run
+      </option>
+
+      <option
+        *ngFor="let run of runs"
+        [value]="run.run_id">
+        {{ getRunLabel(run) }}
+      </option>
+
+    </select>
+
+  </div>
+
+  <div class="message" *ngIf="loading">
+    Loading traffic data...
+  </div>
+
+  <div class="message error" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div
+    class="message"
+    *ngIf="!loading && !error && runs.length === 0">
+    No completed processing runs available.
+  </div>
+
+  <ng-container *ngIf="selectedRun && !loading && !error">
+
+    <div class="run-information">
+
+      <div class="information-row">
+        <span>Status</span>
+        <strong class="completed">
+          {{ selectedRun.status | titlecase }}
+        </strong>
+      </div>
+
+      <div class="information-row">
+        <span>Scenario</span>
+        <strong>{{ selectedRun.scenario ?? 'N/A' }}</strong>
+      </div>
+
+      <div class="information-row">
+        <span>Camera</span>
+        <strong>{{ selectedRun.camera_id ?? 'N/A' }}</strong>
+      </div>
+
+      <div class="information-row">
+        <span>Data origin</span>
+        <strong>
+          {{ selectedRun.data_origin | titlecase }}
+        </strong>
+      </div>
+
+      <div class="information-row">
+        <span>Acquisition</span>
+        <strong>Computer vision</strong>
+      </div>
+
+    </div>
+
+    <div class="statistics-grid">
+
+      <div class="stat-card">
+        <span>Observations</span>
+        <strong>{{ totalObservations }}</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Road segments</span>
+        <strong>{{ segments.length }}</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Valid congestion</span>
+        <strong class="valid">
+          {{ validObservations }}
+        </strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Unavailable</span>
+        <strong class="unavailable">
+          {{ unavailableObservations }}
+        </strong>
+      </div>
+
+    </div>
+
+    <div class="message" *ngIf="segments.length === 0">
+      No road observations available for this run.
+    </div>
+
+    <div class="scope-notice">
+      Recorded camera-visible traffic measurements.
+      These results do not represent live traffic
+      or entire road segments.
+    </div>
+
+  </ng-container>
+
+</section>

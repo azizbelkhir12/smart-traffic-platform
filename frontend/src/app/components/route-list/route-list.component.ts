@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { RouteOption } from '../../models/route.model';
+import { JourneyRoute } from '../../models/journey.model';
 
 @Component({
   selector: 'app-route-list',
@@ -8,5 +8,5 @@ import { RouteOption } from '../../models/route.model';
   styleUrl: './route-list.component.css'
 })
 export class RouteListComponent {
-  @Input() routes: RouteOption[] = [];
+  @Input() routes: JourneyRoute[] = [];
 }

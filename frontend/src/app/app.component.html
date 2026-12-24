@@ -1,32 +1,56 @@
 <div class="app-container">
 
   <app-map
-    [departure]="departure"
-    [destination]="destination"
-    [routes]="routes"
-    (locationSelected)="onLocationSelected($event)">
+    [departure]="journeyPlanner.departure"
+    [destination]="journeyPlanner.destination"
+    [routes]="journeyPlanner.routes"
+    [trafficNetwork]="trafficNetwork"
+    (locationSelected)="journeyPlanner.selectLocation($event)"
+  >
   </app-map>
 
+  <!-- Left panel -->
   <div class="floating-panel">
 
     <app-location-selector
-      [departure]="departure"
-      [destination]="destination"
-      (reset)="resetLocations()">
+      [departure]="journeyPlanner.departure"
+      [destination]="journeyPlanner.destination"
+      (reset)="journeyPlanner.reset()"
+    >
     </app-location-selector>
 
-    <div class="route-status" *ngIf="loading">
-      Calculating routes...
+    <div
+      class="route-status"
+      *ngIf="journeyPlanner.loading"
+    >
+      Calculating congestion-aware routes...
     </div>
 
-    <div class="route-status error" *ngIf="error">
-      {{ error }}
+    <div
+      class="route-status error"
+      *ngIf="journeyPlanner.error"
+    >
+      {{ journeyPlanner.error }}
     </div>
+
+    <app-traffic-panel
+      (networkChanged)="trafficNetwork = $event"
+    >
+    </app-traffic-panel>
+
+  </div>
+
+  <!-- Right panel -->
+  <div
+    class="routes-panel"
+    *ngIf="journeyPlanner.routes.length > 0"
+  >
 
     <app-route-list
-      *ngIf="routes.length > 0"
-      [routes]="routes">
+      [routes]="journeyPlanner.routes"
+    >
     </app-route-list>
 
   </div>
+
 </div>

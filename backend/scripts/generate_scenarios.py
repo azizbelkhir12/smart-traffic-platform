@@ -4,18 +4,65 @@ import json
 import hashlib
 
 from app.core.simulation_config import SCENARIOS_DIR
-
 from app.core.scenario_config import (
     SCENARIO_PRESETS,
     SCENARIO_SEED,
     DATASET_SEEDS,
 )
-
-from app.services.scenario_generator import (
-    scenario_generator,
-)
-
 from app.core.network_validation import validate_network
+from app.services.scenario_generator import scenario_generator
+
+
+def get_variant_name(scenario, seed):
+    return (
+        scenario
+        if seed == SCENARIO_SEED
+        else f"{scenario}_seed{seed}"
+    )
+
+
+def verify_scenario(scenario, seed):
+
+    variant = get_variant_name(scenario, seed)
+    scenario_dir = SCENARIOS_DIR / variant
+
+    validate_network(variant)
+
+    routes_file = scenario_dir / "osm.rou.xml"
+
+    if not routes_file.is_file():
+        raise FileNotFoundError(f"Missing routes: {variant}")
+
+    with routes_file.open("rb") as file:
+        route_hash = hashlib.file_digest(
+            file, "sha256"
+        ).hexdigest()
+
+    metadata_path = scenario_dir / "generation_metadata.json"
+
+    if metadata_path.is_file():
+
+        metadata = json.loads(
+            metadata_path.read_text(encoding="utf-8")
+        )
+
+        if metadata["route_seed"] != seed:
+            raise ValueError("Route seed mismatch")
+
+        if metadata["route_sha256"] != route_hash:
+            raise ValueError("Route fingerprint mismatch")
+
+    else:
+
+        if seed != SCENARIO_SEED:
+            raise ValueError("Missing generation metadata")
+
+        print(
+            "WARNING: Legacy route seed is unverified",
+            flush=True,
+        )
+
+    return route_hash
 
 
 def main():
@@ -38,112 +85,102 @@ def main():
         default=list(DATASET_SEEDS),
     )
 
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+    )
+
     args = parser.parse_args()
+
+    tasks = [
+        (split, scenario, seed)
+        for split in dict.fromkeys(args.splits)
+        for seed in DATASET_SEEDS[split]
+        for scenario in dict.fromkeys(args.scenarios)
+    ]
 
     generated = []
     skipped = []
     failed = []
+    fingerprints = {}
 
-    for split in args.splits:
+    print(f"Total scenarios: {len(tasks)}")
 
-        seed = DATASET_SEEDS[split]
+    for index, (split, scenario, seed) in enumerate(tasks, 1):
 
-        for scenario in args.scenarios:
+        variant = get_variant_name(scenario, seed)
 
-            variant = (
-                scenario
-                if seed == SCENARIO_SEED
-                else f"{scenario}_seed{seed}"
-            )
+        print(
+            f"\n[{index}/{len(tasks)}] "
+            f"{variant} | {split} | seed={seed}",
+            flush=True,
+        )
 
-            print(f"\nProcessing {variant} ({split})")
+        if args.dry_run:
+            continue
 
-            try:
+        try:
 
-                scenario_dir = SCENARIOS_DIR / variant
+            scenario_dir = SCENARIOS_DIR / variant
 
-                if scenario_dir.exists():
+            if scenario_dir.exists():
 
-                    validate_network(variant)
+                route_hash = verify_scenario(scenario, seed)
 
-                    routes_file = scenario_dir / "osm.rou.xml"
+                skipped.append(variant)
 
-                    if not routes_file.is_file():
-                        raise FileNotFoundError(
-                            "Route file missing"
-                        )
+                print("Already exists - verified and skipped")
 
-                    metadata_path = (
-                        scenario_dir / "generation_metadata.json"
-                    )
-
-                    if metadata_path.is_file():
-
-                        metadata = json.loads(
-                            metadata_path.read_text(
-                                encoding="utf-8"
-                            )
-                        )
-
-                        if metadata["route_seed"] != seed:
-                            raise ValueError(
-                                "Route seed mismatch"
-                            )
-
-                        if "route_sha256" in metadata:
-
-                            with routes_file.open("rb") as file:
-                                digest = hashlib.file_digest(
-                                    file, "sha256"
-                                ).hexdigest()
-
-                            if digest != metadata["route_sha256"]:
-                                raise ValueError(
-                                    "Route fingerprint mismatch"
-                                )
-
-                    elif seed != SCENARIO_SEED:
-                        raise ValueError(
-                            "Cannot verify existing route seed"
-                        )
-
-                    else:
-                        print(
-                            "WARNING: Existing scenario has "
-                            "no generation metadata."
-                        )
-
-                    print("Already exists - skipped")
-                    skipped.append(variant)
-                    continue
+            else:
 
                 result = scenario_generator.generate(
                     scenario_name=scenario,
                     seed=seed,
                 )
 
-                validate_network(variant)
+                route_hash = verify_scenario(scenario, seed)
 
                 generated.append(variant)
 
                 print(json.dumps(result, indent=4))
 
-            except Exception as error:
+            previous = fingerprints.get(route_hash)
 
-                failed.append({
-                    "scenario": variant,
-                    "error": str(error),
-                })
+            if previous is not None and previous != variant:
+                raise ValueError(
+                    f"Duplicate route fingerprint: "
+                    f"{previous} and {variant}"
+                )
 
-                print(f"ERROR: {error}")
+            fingerprints[route_hash] = variant
 
-    print("\nGeneration summary")
+        except Exception as error:
 
-    print(json.dumps({
+            failed.append({
+                "scenario": variant,
+                "split": split,
+                "seed": seed,
+                "error": str(error),
+            })
+
+            print(f"ERROR: {error}", flush=True)
+
+    if args.dry_run:
+        print("\nDry run completed. No files modified.")
+        return
+
+    summary = {
+        "total": len(tasks),
+        "generated_count": len(generated),
+        "skipped_count": len(skipped),
+        "failed_count": len(failed),
         "generated": generated,
         "skipped": skipped,
         "failed": failed,
-    }, indent=4))
+    }
+
+    print("\nGeneration summary")
+    print(json.dumps(summary, indent=4))
 
     if failed:
         raise SystemExit(1)

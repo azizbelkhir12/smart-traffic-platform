@@ -1,0 +1,68 @@
+# Metric coordinate system for Tunis
+METRIC_SRID = 32632
+
+# Spatial matching configuration
+MATCHING_DISTANCE_METERS = 8.0
+
+MIN_MATCHED_LENGTH_METERS = 5.0
+
+MAX_DIRECTION_DIFFERENCE_DEGREES = 30.0
+
+ROUTE_SAMPLE_INTERVAL_METERS = 5.0
+
+# Route congestion configuration
+MIN_ROUTE_COVERAGE_PERCENTAGE = 90.0
+
+# SUMO road snapping configuration
+
+ROAD_SNAP_RADIUS_METERS = 50.0
+
+MAX_ROAD_SNAP_CANDIDATES = 5
+
+# Metric coordinate system for Tunis
+METRIC_SRID = 32632
+
+# Spatial matching configuration
+MATCHING_DISTANCE_METERS = 8.0
+MIN_MATCHED_LENGTH_METERS = 5.0
+MAX_DIRECTION_DIFFERENCE_DEGREES = 30.0
+ROUTE_SAMPLE_INTERVAL_METERS = 5.0
+
+# Route congestion configuration
+MIN_ROUTE_COVERAGE_PERCENTAGE = 90.0
+
+# Road snapping configuration
+ROAD_SNAP_RADIUS_METERS = 50.0
+ROAD_SNAP_FALLBACK_RADIUS_METERS = 100.0
+MAX_ROAD_SNAP_CANDIDATES = 5
+
+# Congestion-aware pathfinding configuration
+
+DEFAULT_CONGESTION_PENALTY = 5.0
+
+UNKNOWN_CONGESTION_PENALTY = 1.0
+
+MAX_ROUTE_DETOUR_RATIO = 1.5
+
+# Alternative itinerary generation
+
+ALTERNATIVE_CONGESTION_PENALTIES = (
+    0.0,
+    5.0,
+    15.0,
+    30.0,
+)
+
+MAX_ALTERNATIVE_ROUTES = 5
+
+MAX_ROAD_EXCLUSION_ATTEMPTS = 12
+
+# Travel duration estimation
+
+MIN_ESTIMATION_SPEED_KMH = 5.0
+
+# Routing performance configuration
+
+MAX_CACHED_TRAFFIC_SNAPSHOTS = 2
+
+TRAFFIC_SNAPSHOT_CACHE_TTL_SECONDS = 300
