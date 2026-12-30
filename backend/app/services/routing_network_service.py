@@ -1,8 +1,8 @@
-from functools import lru_cache
+﻿from functools import lru_cache
 
 import sumolib
 
-from app.core.camera_config import NETWORK_PATH
+from app.core.routing_config import ROUTING_NETWORK_PATH
 
 
 class RoutingNetworkService:
@@ -10,14 +10,14 @@ class RoutingNetworkService:
     @lru_cache(maxsize=1)
     def get_network(self):
 
-        if not NETWORK_PATH.exists():
+        if not ROUTING_NETWORK_PATH.exists():
 
             raise FileNotFoundError(
-                f"Network not found: {NETWORK_PATH}"
+                f"Network not found: {ROUTING_NETWORK_PATH}"
             )
 
         return sumolib.net.readNet(
-            str(NETWORK_PATH),
+            str(ROUTING_NETWORK_PATH),
             withInternal=False,
             withConnections=True,
         )

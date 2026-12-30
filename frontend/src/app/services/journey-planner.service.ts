@@ -1,5 +1,6 @@
 import { Injectable, OnDestroy } from '@angular/core';
-import { Subscription } from 'rxjs';
+
+import { Subscription, timer, exhaustMap, catchError, EMPTY } from 'rxjs';
 
 import { Location } from '../models/location.model';
 
@@ -20,14 +21,22 @@ export class JourneyPlannerService implements OnDestroy {
   result: JourneyPlanResponse | null = null;
 
   loading = false;
+  refreshing = false;
+
   error = '';
+  liveError = '';
+
+  lastUpdated: Date | null = null;
 
   private request?: Subscription;
+  private polling?: Subscription;
 
   constructor(private journeyService: JourneyService) {}
 
   selectLocation(location: Location): void {
+
     if (!this.departure || this.destination) {
+
       this.reset();
 
       this.departure = location;
@@ -41,42 +50,64 @@ export class JourneyPlannerService implements OnDestroy {
   }
 
   loadRoutes(): void {
+
     if (!this.departure || !this.destination) {
       return;
     }
 
     this.cancelRequest();
+    this.stopPolling();
+    this.releaseJourney();
 
     this.loading = true;
+
     this.error = '';
+    this.liveError = '';
+
     this.routes = [];
     this.result = null;
+    this.lastUpdated = null;
 
     this.request = this.journeyService
-      .planJourney({
+      .planLiveJourney({
+
         start_lat: this.departure.lat,
         start_lng: this.departure.lng,
 
         end_lat: this.destination.lat,
         end_lng: this.destination.lng,
 
-        run_id: JOURNEY_CONFIG.runId,
-
-        simulation_time: JOURNEY_CONFIG.simulationTime,
       })
       .subscribe({
+
         next: (response) => {
-          this.result = response;
-          this.routes = response.routes;
+
+          this.applyResponse(response);
+
           this.loading = false;
 
           if (!response.routes.length) {
+
             this.error =
-              response.recommendation_reason || 'No itinerary available.';
+              response.recommendation_reason ||
+              'No itinerary available.';
+
+            return;
           }
+
+          if (!response.journey_id) {
+
+            this.liveError =
+              'Live journey identifier unavailable.';
+
+            return;
+          }
+
+          this.startPolling(response.journey_id);
         },
 
         error: (error) => {
+
           this.error =
             typeof error.error?.detail === 'string'
               ? error.error.detail
@@ -87,23 +118,129 @@ export class JourneyPlannerService implements OnDestroy {
       });
   }
 
-  reset(): void {
-    this.cancelRequest();
+  private applyResponse(
+    response: JourneyPlanResponse
+  ): void {
 
-    this.departure = null;
-    this.destination = null;
-    this.routes = [];
-    this.result = null;
-    this.error = '';
+    this.result = response;
+
+    this.routes = response.routes;
+
+    this.lastUpdated = new Date();
+
+    this.liveError = '';
+  }
+
+  private startPolling(journeyId: string): void {
+
+    this.stopPolling();
+
+    this.polling = timer(
+      JOURNEY_CONFIG.refreshIntervalMs,
+      JOURNEY_CONFIG.refreshIntervalMs
+    )
+      .pipe(
+
+        exhaustMap(() => {
+
+          this.refreshing = true;
+
+          return this.journeyService
+            .reevaluateLiveJourney(journeyId)
+            .pipe(
+
+              catchError((error) => {
+
+                this.refreshing = false;
+
+                this.liveError =
+                  typeof error.error?.detail === 'string'
+                    ? error.error.detail
+                    : 'Unable to refresh live traffic.';
+
+                if (
+                  error.status === 404 ||
+                  error.status === 409
+                ) {
+                  this.stopPolling();
+                }
+
+                return EMPTY;
+              })
+            );
+        })
+      )
+      .subscribe({
+
+        next: (response) => {
+
+          this.applyResponse(response);
+
+          this.refreshing = false;
+        },
+      });
+  }
+
+  private stopPolling(): void {
+
+    this.polling?.unsubscribe();
+
+    this.polling = undefined;
+
+    this.refreshing = false;
+  }
+
+  private releaseJourney(): void {
+
+    const journeyId = this.result?.journey_id;
+
+    if (!journeyId) {
+      return;
+    }
+
+    this.journeyService
+      .deleteJourney(journeyId)
+      .subscribe({
+        error: (error) => {
+          console.warn(
+            'Unable to release journey:',
+            error
+          );
+        },
+      });
   }
 
   private cancelRequest(): void {
+
     this.request?.unsubscribe();
+
     this.request = undefined;
+
     this.loading = false;
   }
 
-  ngOnDestroy(): void {
+  reset(): void {
+
     this.cancelRequest();
+
+    this.stopPolling();
+
+    this.releaseJourney();
+
+    this.departure = null;
+    this.destination = null;
+
+    this.routes = [];
+    this.result = null;
+
+    this.error = '';
+    this.liveError = '';
+
+    this.lastUpdated = null;
+  }
+
+  ngOnDestroy(): void {
+
+    this.reset();
   }
 }

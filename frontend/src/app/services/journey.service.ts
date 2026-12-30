@@ -4,7 +4,10 @@ import { Observable } from 'rxjs';
 
 import {
   JourneyPlanRequest,
+  LiveJourneyPlanRequest,
   JourneyPlanResponse,
+  JourneyReevaluationRequest,
+  JourneyDeleteResponse,
 } from '../models/journey.model';
 
 @Injectable({
@@ -15,7 +18,41 @@ export class JourneyService {
 
   constructor(private http: HttpClient) {}
 
+  // Historical journey planning.
+
   planJourney(request: JourneyPlanRequest): Observable<JourneyPlanResponse> {
     return this.http.post<JourneyPlanResponse>(`${this.apiUrl}/plan`, request);
+  }
+
+  // Initial live journey planning.
+
+  planLiveJourney(
+    request: LiveJourneyPlanRequest,
+  ): Observable<JourneyPlanResponse> {
+    return this.http.post<JourneyPlanResponse>(
+      `${this.apiUrl}/plan/live`,
+      request,
+    );
+  }
+
+  // Reevaluate existing routes.
+
+  reevaluateLiveJourney(journeyId: string): Observable<JourneyPlanResponse> {
+    const request: JourneyReevaluationRequest = {
+      journey_id: journeyId,
+    };
+
+    return this.http.post<JourneyPlanResponse>(
+      `${this.apiUrl}/reevaluate/live`,
+      request,
+    );
+  }
+
+  // Release stored journey.
+
+  deleteJourney(journeyId: string): Observable<JourneyDeleteResponse> {
+    return this.http.delete<JourneyDeleteResponse>(
+      `${this.apiUrl}/${journeyId}`,
+    );
   }
 }

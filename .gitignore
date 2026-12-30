@@ -63,3 +63,11 @@ coverage/
 # ==============================
 .DS_Store
 Thumbs.db
+
+# Generated Greater Tunis map
+/backend/simulation/maps/greater_tunis.osm
+
+# Generated Greater Tunis scenario data
+/backend/simulation/scenarios/greater_tunis/osm.net.xml
+/backend/simulation/scenarios/greater_tunis_*/osm.rou.xml
+/backend/simulation/scenarios/greater_tunis_*/trips.xml

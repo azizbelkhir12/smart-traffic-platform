@@ -1,5 +1,20 @@
+import asyncio
+import logging
+
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from app.core.simulation_config import (
+    AUTO_START_SIMULATION,
+    AUTO_START_GUI,
+    DEFAULT_SCENARIO,
+)
+
+from app.services.simulation_service import (
+    simulation_service,
+)
 
 from app.routers.simulation import (
     router as simulation_router,
@@ -25,11 +40,45 @@ from app.routers.journey_router import (
     router as journey_router,
 )
 
+from app.services.simulation_manager_service import (
+    simulation_manager_service,
+)
+
+
+logger = logging.getLogger(__name__)
+
+
+# Application lifecycle
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    if AUTO_START_SIMULATION:
+
+        try:
+
+            await simulation_manager_service.start()
+
+        except Exception:
+
+            logger.exception(
+                "Automatic SUMO startup failed"
+            )
+
+    try:
+
+        yield
+
+    finally:
+
+        await simulation_manager_service.stop()
+
 
 app = FastAPI(
     title="Smart Traffic Platform API",
     description="Backend API for Smart Traffic Platform",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 
@@ -38,7 +87,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:4200"],
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["*"],
 )
 

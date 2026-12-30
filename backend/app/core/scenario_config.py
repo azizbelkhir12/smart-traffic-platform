@@ -1,9 +1,26 @@
-
 from app.core.simulation_config import SCENARIOS_DIR
+
 
 BASE_NETWORK = (
     SCENARIOS_DIR / "tunis" / "osm.net.xml"
 )
+
+GREATER_TUNIS_NETWORK = (
+    SCENARIOS_DIR / "greater_tunis" / "osm.net.xml"
+)
+
+NETWORK_CONFIGS = {
+    "tunis": {
+        "path": BASE_NETWORK,
+        "demand_multiplier": 1.0,
+        "scenario_prefix": "",
+    },
+    "greater_tunis": {
+        "path": GREATER_TUNIS_NETWORK,
+        "demand_multiplier": 4.0,
+        "scenario_prefix": "greater_tunis_",
+    },
+}
 
 SCENARIO_PRESETS = {
     "night": {

@@ -222,24 +222,22 @@ class TrafficRepository:
 
         with SessionLocal.begin() as db:
 
+            statement = (
+                insert(TrafficObservation)
+                .on_conflict_do_nothing(
+                    constraint="uq_simulation_observation"
+                )
+                .returning(TrafficObservation.id)
+            )
+
             for batch in batches(records):
 
-                statement = insert(
-                    TrafficObservation
-                ).values(batch)
+                result = db.execute(statement, batch)
 
-                statement = (
-                    statement.on_conflict_do_nothing(
-                        constraint="uq_simulation_observation"
-                    )
-                )
-
-                result = db.execute(statement)
-
-                inserted_count += result.rowcount
+                inserted_count += len(result.scalars().all())
 
         return inserted_count
-    
+
     def save_vision_run(
         self,
         metadata,
@@ -418,12 +416,12 @@ class TrafficRepository:
                 statement = (
                     statement.on_conflict_do_nothing(
                         constraint="uq_video_observation"
-                    )
+                    ).returning(TrafficObservation.id)
                 )
 
                 result = db.execute(statement)
 
-                inserted_count += result.rowcount
+                inserted_count += len(result.scalars().all())
 
             # 6. Verify persisted observations
 

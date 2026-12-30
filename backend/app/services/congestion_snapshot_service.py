@@ -1,6 +1,6 @@
-import math
+﻿import math
 
-from app.core.camera_config import NETWORK_PATH
+from app.core.routing_config import ROUTING_NETWORK_PATH
 
 from app.core.network_validation import fingerprint
 
@@ -52,7 +52,7 @@ class CongestionSnapshotService:
             routing_network_service.get_passenger_edges()
         )
 
-        network_id = fingerprint(NETWORK_PATH)
+        network_id = fingerprint(ROUTING_NETWORK_PATH)
 
         # 3. Load traffic observations from PostgreSQL.
 

@@ -12,6 +12,10 @@ from app.schemas.simulation import ScenarioGenerateRequest
 
 from app.services.scenario_generator import scenario_generator
 
+from app.services.live_traffic_snapshot_service import (
+    live_traffic_snapshot_service
+)
+
 router = APIRouter(
     prefix="/simulation",
     tags=["Simulation"]
@@ -75,6 +79,11 @@ def get_scenario_presets():
     return {
         "presets": scenario_generator.get_presets()
     }
+
+@router.get("/live-snapshot/status")
+def get_live_snapshot_status():
+
+    return live_traffic_snapshot_service.get_status()
 
 
 @router.post("/generate", status_code=201)

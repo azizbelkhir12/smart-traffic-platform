@@ -1,13 +1,10 @@
-
-from logging import config
-from multiprocessing.dummy import connection
-from multiprocessing.dummy import connection
+import time
 import threading
 from uuid import uuid4
 import xml.etree.ElementTree as ET
 import traci
+from app.services.database_persistence_service import DatabasePersistenceService
 
-from networkx import config
 
 import logging
 
@@ -28,11 +25,14 @@ from app.core.simulation_config import (
     SUMO_GUI_BINARY,
     COLLECTION_INTERVAL,
     SIMULATION_DURATION,
-    SIMULATION_DELAY,
+    SIMULATION_SPEED,
     RANDOM_SEED
 )
 
-from app.services.traffic_collector import TrafficCollector
+from app.services.adaptive_traffic_collector import (
+    AdaptiveTrafficCollector,
+)
+from app.services.live_traffic_snapshot_service import live_traffic_snapshot_service
 
 class SimulationService:
 
@@ -84,6 +84,7 @@ class SimulationService:
                 / "osm.sumocfg"
             )
 
+            live_traffic_snapshot_service.clear()
             self.stop_event.clear()
 
             self.status = "starting"
@@ -98,7 +99,7 @@ class SimulationService:
             self.thread = threading.Thread(
                 target=self._run,
                 args=(config, gui, self.run_id),
-                daemon=True
+                daemon=False
             )
 
             self.thread.start()
@@ -109,16 +110,20 @@ class SimulationService:
                 "run_id": self.run_id
             }
 
-    
+
     def _run(self, config, gui, run_id):
 
         connection = None
         run_created = False
+        persistence = None
 
         final_status = "completed"
         final_error = None
 
         try:
+
+            if SIMULATION_SPEED <= 0:
+                raise ValueError("Simulation speed must be positive")
 
             # Register the simulation execution
 
@@ -178,7 +183,7 @@ class SimulationService:
 
             connection = traci.getConnection(run_id)
 
-            collector = TrafficCollector(
+            collector = AdaptiveTrafficCollector(
                 connection,
                 network_path
             )
@@ -193,6 +198,16 @@ class SimulationService:
                     network
                 )
             )
+
+            road_metadata = {}
+            for feature in network:
+                properties = feature["properties"]
+                edge_id = properties["edge_id"]
+                road_metadata[edge_id] = {
+                    "road_segment_id": segment_mapping[edge_id],
+                    "length_m": properties["length_m"],
+                    "reference_speed_kmh": properties["reference_speed_kmh"],
+                }
 
             print(
                 f"Registered road segments: "
@@ -214,13 +229,19 @@ class SimulationService:
                     else "running"
                 )
 
+            persistence = DatabasePersistenceService(run_id, segment_mapping)
+
             next_collection = 0.0
             next_database_save = DATABASE_SAVE_INTERVAL
+
+            wall_clock_start = time.monotonic()
+            simulation_start_time = connection.simulation.getTime()
 
             # Execute simulation
 
             while not self.stop_event.is_set():
 
+                persistence.check()
                 connection.simulationStep()
 
                 current_time = (
@@ -261,6 +282,17 @@ class SimulationService:
                             observations
                         )
 
+                    with self.lock:
+                        if not self.stop_event.is_set() and not should_finish:
+                            live_traffic_snapshot_service.publish(
+                                run_id=run_id,
+                                scenario=self.scenario,
+                                simulation_time=current_time,
+                                network_id=network_id,
+                                observations=observations,
+                                road_metadata=road_metadata,
+                            )
+
                     next_collection = (
                         current_time + COLLECTION_INTERVAL
                     )
@@ -269,20 +301,7 @@ class SimulationService:
 
                     if should_save:
 
-                        inserted = (
-                            traffic_repository
-                            .save_observations(
-                                run_id,
-                                observations,
-                                segment_mapping
-                            )
-                        )
-
-                        print(
-                            f"[DATABASE] "
-                            f"Time: {current_time:.0f}s | "
-                            f"Inserted: {inserted}"
-                        )
+                        persistence.submit(current_time, observations)
 
                         next_database_save = (
                             current_time
@@ -292,9 +311,13 @@ class SimulationService:
                 if should_finish:
                     break
 
-                self.stop_event.wait(
-                    SIMULATION_DELAY
-                )
+                # Synchronize simulation time with wall-clock time.
+                elapsed_simulation = current_time - simulation_start_time
+                target_elapsed = elapsed_simulation / SIMULATION_SPEED
+                actual_elapsed = time.monotonic() - wall_clock_start
+
+                remaining_delay = max(0.0, target_elapsed - actual_elapsed)
+                self.stop_event.wait(remaining_delay)
 
             final_status = (
                 "stopped"
@@ -313,6 +336,8 @@ class SimulationService:
 
         finally:
 
+            live_traffic_snapshot_service.clear()
+
             if connection is not None:
 
                 try:
@@ -324,6 +349,14 @@ class SimulationService:
                         "TraCI shutdown failed"
                     )
 
+                    final_status = "error"
+                    final_error = str(exc)
+
+            if persistence is not None:
+                try:
+                    persistence.close()
+                except Exception as exc:
+                    logger.exception("Database persistence shutdown failed")
                     final_status = "error"
                     final_error = str(exc)
 
@@ -360,6 +393,7 @@ class SimulationService:
                 return {"status": self.status}
 
             self.stop_event.set()
+            live_traffic_snapshot_service.clear()
 
             if self.status in ("starting", "running"):
                 self.status = "stopping"

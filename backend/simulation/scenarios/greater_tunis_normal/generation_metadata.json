@@ -1,0 +1,14 @@
+{
+    "scenario": "normal",
+    "variant": "greater_tunis_normal",
+    "network": "greater_tunis",
+    "network_sha256": "6371e7fc6450f76f29fd7dd300aa64c6ae96efde7b288cd15ac173373e2ebe9d",
+    "route_seed": 42,
+    "route_sha256": "626a5423994c19c4809e126e42be02c8954243b8e9dc2ac7f506b7b5a0c12601",
+    "duration": 1800,
+    "departure_period": 0.25,
+    "demand_multiplier": 4.0,
+    "nominal_trips": 7200,
+    "generated_vehicles": 7200,
+    "data_origin": "simulated"
+}

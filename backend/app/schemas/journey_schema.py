@@ -3,7 +3,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 
-class JourneyPlanRequest(BaseModel):
+class LiveJourneyPlanRequest(BaseModel):
 
     start_lat: float = Field(ge=-90, le=90)
     start_lng: float = Field(ge=-180, le=180)
@@ -11,12 +11,20 @@ class JourneyPlanRequest(BaseModel):
     end_lat: float = Field(ge=-90, le=90)
     end_lng: float = Field(ge=-180, le=180)
 
+
+class JourneyPlanRequest(LiveJourneyPlanRequest):
+
     run_id: UUID
 
     simulation_time: float = Field(
         ge=0,
         allow_inf_nan=False,
     )
+
+
+class JourneyReevaluationRequest(BaseModel):
+
+    journey_id: UUID
 
 
 class RouteTrafficResponse(BaseModel):
@@ -60,11 +68,15 @@ class JourneyPlanResponse(BaseModel):
 
     routing_engine: str
 
+    journey_id: UUID | None = None
+
     run_id: UUID
 
     scenario: str
 
     simulation_time: float
+
+    snapshot_source: str = "historical"
 
     data_origin: str
 
@@ -91,3 +103,17 @@ class JourneyPlanResponse(BaseModel):
     selected_destination: SnappedLocationResponse | None = None
 
     routes: list[JourneyRouteResponse]
+
+    # Dynamic route reevaluation fields.
+
+    previous_simulation_time: float | None = None
+
+    previous_recommended_route_id: int | None = None
+
+    recommendation_changed: bool = False
+
+    reevaluation_method: str | None = None
+
+    pathfinding_executed: bool | None = None
+
+    reevaluation_time_ms: float | None = None
