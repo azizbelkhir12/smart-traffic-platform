@@ -1,5 +1,7 @@
-
 import sumolib
+from pathlib import Path
+from app.core.routing_config import ROUTING_NETWORK_PATH
+from app.services.routing_network_service import routing_network_service
 import traci.constants as tc
 
 from app.services.congestion_service import (
@@ -14,9 +16,10 @@ class TrafficCollector:
 
         self.connection = connection
 
-        self.net = sumolib.net.readNet(
-            str(network_path)
-        )
+        if Path(network_path).resolve() == ROUTING_NETWORK_PATH.resolve():
+            self.net = routing_network_service.get_network()
+        else:
+            self.net = sumolib.net.readNet(str(network_path))
 
         self.edges = {}
 

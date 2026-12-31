@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
@@ -71,61 +70,34 @@ class TrafficRepository:
 
     def register_network(self, network_id, features):
 
-        records = []
-
-        for feature in features:
-
-            properties = feature["properties"]
-
-            coordinates = feature["geometry"][
-                "coordinates"
-            ]
-
-            coordinate_string = ", ".join(
-                f"{longitude} {latitude}"
-                for longitude, latitude in coordinates
-            )
-
-            geometry = WKTElement(
-                f"LINESTRING ({coordinate_string})",
-                srid=4326
-            )
-
-            records.append({
-                "network_id": network_id,
-                "edge_id": properties["edge_id"],
-                "length_m": properties["length_m"],
-                "reference_speed_kmh":
-                    properties["reference_speed_kmh"],
-                "geometry": geometry
-            })
-
         with SessionLocal.begin() as db:
-
-            for batch in batches(records):
-
-                statement = insert(
-                    RoadSegment
-                ).values(batch)
-
-                statement = (
-                    statement.on_conflict_do_nothing(
-                        constraint="uq_network_edge"
-                    )
-                )
-
-                db.execute(statement)
-
-            result = db.execute(
-                select(
-                    RoadSegment.edge_id,
-                    RoadSegment.id
-                ).where(
-                    RoadSegment.network_id == network_id
-                )
+            query = select(RoadSegment.edge_id, RoadSegment.id).where(
+                RoadSegment.network_id == network_id
             )
-
-            return dict(result.all())
+            mapping = dict(db.execute(query).all())
+            for feature_batch in batches(features):
+                records = []
+                for feature in feature_batch:
+                    properties = feature["properties"]
+                    if properties["edge_id"] in mapping:
+                        continue
+                    coordinates = feature["geometry"]["coordinates"]
+                    coordinate_string = ", ".join(
+                        f"{longitude} {latitude}" for longitude, latitude in coordinates
+                    )
+                    records.append({
+                        "network_id": network_id,
+                        "edge_id": properties["edge_id"],
+                        "length_m": properties["length_m"],
+                        "reference_speed_kmh": properties["reference_speed_kmh"],
+                        "geometry": WKTElement(f"LINESTRING ({coordinate_string})", srid=4326),
+                    })
+                if records:
+                    db.execute(insert(RoadSegment).values(records).on_conflict_do_nothing(
+                        constraint="uq_network_edge"))
+            if any(f["properties"]["edge_id"] not in mapping for f in features):
+                mapping = dict(db.execute(query).all())
+            return mapping
 
     def create_run(
         self,
@@ -186,56 +158,30 @@ class TrafficRepository:
         segment_mapping
     ):
 
-        records = []
-
-        for observation in observations:
-
-            segment_id = segment_mapping.get(
-                observation["edge_id"]
-            )
-
-            if segment_id is None:
-                raise ValueError(
-                    "Unknown road segment: "
-                    + observation["edge_id"]
-                )
-
-            records.append({
-                "run_id": UUID(str(run_id)),
-                "road_segment_id": segment_id,
-                "simulation_time":
-                    observation["simulation_time"],
-                "vehicle_count":
-                    observation["vehicle_count"],
-                "average_speed_kmh":
-                    observation["average_speed_kmh"],
-                "occupancy":
-                    observation["occupancy"],
-                "stopped_vehicles":
-                    observation["stopped_vehicles"],
-                "congestion_index":
-                    observation["congestion_index"],
-                "validation_status": "pending"
-            })
-
         inserted_count = 0
-
+        run_uuid = UUID(str(run_id))
         with SessionLocal.begin() as db:
-
-            statement = (
-                insert(TrafficObservation)
-                .on_conflict_do_nothing(
-                    constraint="uq_simulation_observation"
-                )
-                .returning(TrafficObservation.id)
-            )
-
-            for batch in batches(records):
-
-                result = db.execute(statement, batch)
-
-                inserted_count += len(result.scalars().all())
-
+            statement = insert(TrafficObservation).on_conflict_do_nothing(
+                constraint="uq_simulation_observation"
+            ).returning(TrafficObservation.id)
+            for observation_batch in batches(observations):
+                records = []
+                for observation in observation_batch:
+                    segment_id = segment_mapping.get(observation["edge_id"])
+                    if segment_id is None:
+                        raise ValueError("Unknown road segment: " + observation["edge_id"])
+                    records.append({
+                        "run_id": run_uuid,
+                        "road_segment_id": segment_id,
+                        "simulation_time": observation["simulation_time"],
+                        "vehicle_count": observation["vehicle_count"],
+                        "average_speed_kmh": observation["average_speed_kmh"],
+                        "occupancy": observation["occupancy"],
+                        "stopped_vehicles": observation["stopped_vehicles"],
+                        "congestion_index": observation["congestion_index"],
+                        "validation_status": "pending",
+                    })
+                inserted_count += len(db.execute(statement, records).scalars().all())
         return inserted_count
 
     def save_vision_run(
